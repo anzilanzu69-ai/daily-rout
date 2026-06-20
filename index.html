@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Day Garden — grow a calmer life, one ritual at a time.">
+  <title>Day Garden — Daily Routine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-light="morning" data-mood="calm">
+  <div class="noise" aria-hidden="true"></div>
+  <nav class="nav container">
+    <a class="brand" href="#"><span class="brand-mark">❋</span><span>day garden</span></a>
+    <div class="nav-actions">
+      <button class="sound-btn" id="soundToggle" aria-label="Toggle garden sounds"><span>♬</span><b>Sounds off</b></button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme">◐</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="garden-hero container">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> Your rituals are seeds</p>
+        <h1>Grow a life that<br><em>feels like yours.</em></h1>
+        <p class="hero-subtitle">Plant small intentions. Tend to them gently. Watch your days grow into something beautiful.</p>
+        <a class="primary-btn" href="#today">Enter my garden <span>↗</span></a>
+      </div>
+
+      <div class="garden-stage morning" id="gardenStage" aria-label="Your growing daily garden">
+        <div class="sky-orb" id="skyOrb"></div>
+        <div class="cloud cloud-one">☁</div><div class="cloud cloud-two">☁</div>
+        <div class="butterfly butterfly-one">ʚɞ</div><div class="butterfly butterfly-two">ʚɞ</div>
+        <div class="garden-plants" id="gardenPlants"></div>
+        <div class="garden-ground"></div>
+        <div class="garden-caption">
+          <span id="gardenWeather">Soft morning light</span>
+          <strong id="gardenGrowth">1 seed has bloomed</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-strip container reveal">
+      <div class="mood-picker">
+        <span>How does today feel?</span>
+        <div class="moods">
+          <button class="mood active" data-mood="calm" title="Calm">◌</button>
+          <button class="mood" data-mood="bright" title="Bright">☀</button>
+          <button class="mood" data-mood="soft" title="Soft">☁</button>
+          <button class="mood" data-mood="deep" title="Deep">☾</button>
+        </div>
+      </div>
+      <div class="unlock-line">
+        <span class="unlock-icon" id="unlockIcon">🦋</span>
+        <div><strong id="unlockTitle">Butterflies unlocked</strong><small id="unlockText">A 4-day streak brought new life to your garden.</small></div>
+      </div>
+      <button class="recap-btn" id="openRecap">View today’s growth ↗</button>
+    </section>
+
+    <section class="dashboard container" id="today">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow"><span></span> Today’s garden</p>
+          <h2>Good <span id="dayPeriod">morning</span>, gardener.</h2>
+          <p id="fullDate"></p>
+        </div>
+        <div class="live-time"><span id="liveTime"></span><small>GARDEN TIME</small></div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="focus-card reveal">
+          <span class="card-kicker">FOCUS GROVE</span>
+          <div class="timer-orb">
+            <svg viewBox="0 0 120 120"><circle class="timer-track" cx="60" cy="60" r="53"/><circle class="timer-progress" id="timerProgress" cx="60" cy="60" r="53"/></svg>
+            <div><strong id="timerDisplay">25:00</strong><span id="timerLabel">ready to focus</span></div>
+          </div>
+          <div class="timer-actions">
+            <button id="timerToggle">Begin focus</button>
+            <button id="timerReset" aria-label="Reset timer">↺</button>
+          </div>
+          <p>Stay with one seed. The rest of the garden can wait.</p>
+          <div class="ambient-row">
+            <span>Ambient garden</span>
+            <div class="sound-waves" id="soundWaves"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </aside>
+
+        <section class="routine-card reveal">
+          <div class="routine-top">
+            <div><span class="card-kicker">SEED PACKET</span><h3>Today’s rituals</h3></div>
+            <button class="add-btn" id="openModal"><span>+</span> Plant a seed</button>
+          </div>
+          <div class="filters" role="group" aria-label="Filter routines">
+            <button class="filter active" data-filter="all">All seeds</button>
+            <button class="filter" data-filter="morning">Morning</button>
+            <button class="filter" data-filter="afternoon">Afternoon</button>
+            <button class="filter" data-filter="evening">Evening</button>
+          </div>
+          <div class="routine-list" id="routineList" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState" hidden><span>◌</span><h4>Fresh soil</h4><p>Plant a ritual when you are ready.</p></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="timeline-section container reveal">
+      <div class="section-heading compact">
+        <div><p class="eyebrow"><span></span> Shape your day</p><h2>A living timeline.</h2></div>
+        <p>Drag seeds between parts of the day. Their time will gently shift with them.</p>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="time-zone morning-zone" data-period="morning"><header><span>06 — 12</span><strong>Morning dew</strong></header><div class="timeline-drop"></div></div>
+        <div class="time-zone afternoon-zone" data-period="afternoon"><header><span>12 — 18</span><strong>Warm light</strong></header><div class="timeline-drop"></div></div>
+        <div class="time-zone evening-zone" data-period="evening"><header><span>18 — 24</span><strong>Moon garden</strong></header><div class="timeline-drop"></div></div>
+      </div>
+    </section>
+
+    <section class="week-section container reveal">
+      <div class="section-heading compact">
+        <div><p class="eyebrow"><span></span> This week</p><h2>Seven little gardens.</h2></div>
+        <p>Not every day needs to bloom the same way.</p>
+      </div>
+      <div class="week-gardens" id="weekGardens"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <a class="brand" href="#"><span class="brand-mark">❋</span><span>day garden</span></a>
+    <p>Grow gently. Begin again tomorrow.</p><span>© 2026 Day Garden</span>
+  </footer>
+
+  <dialog class="modal" id="ritualModal">
+    <form method="dialog" id="ritualForm">
+      <button class="modal-close" value="cancel" aria-label="Close">×</button>
+      <p class="card-kicker">NEW SEED</p><h2>Plant a ritual</h2>
+      <label>Ritual name<input id="ritualName" type="text" placeholder="e.g. Read ten pages" maxlength="50" required></label>
+      <div class="form-row">
+        <label>Time<input id="ritualTime" type="time" required></label>
+        <label>Part of day<select id="ritualPeriod"><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option></select></label>
+      </div>
+      <label>What will it grow?<select id="ritualPlant"><option value="flower">Wildflower</option><option value="tulip">Tulip</option><option value="tree">Little tree</option><option value="mushroom">Mushroom</option></select></label>
+      <button class="submit-btn" type="submit">Plant this seed <span>↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="recap-modal" id="recapModal">
+    <button class="modal-close" id="closeRecap" aria-label="Close">×</button>
+    <div class="recap-sky"><span class="recap-sun">☀</span><div class="recap-flowers" id="recapFlowers"></div></div>
+    <p class="card-kicker">TODAY’S HARVEST</p>
+    <h2>Your garden grew by<br><span id="recapCount">0 rituals.</span></h2>
+    <p id="recapMessage">Every small act of care left something beautiful behind.</p>
+    <button class="primary-btn" id="recapDone">Return to garden <span>↗</span></button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"><span>🌱</span><p><strong>A seed just bloomed.</strong><br>Your garden is growing.</p></div>
+  <script src="script.js"></script>
+</body>
+</html>
